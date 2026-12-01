@@ -83,13 +83,13 @@ const batchHandler = createToolHandler({
 export default defineToolSet({
   manifest: {
     pluginId: 'acedataMiniMax',
-    version: '0.2.2',
+    version: '0.2.3',
     name: { en: 'Ace Data Cloud MiniMax H3', 'zh-CN': 'Ace Data Cloud MiniMax H3 视频' },
     description: {
       en: 'Generate video with MiniMax H3 through Ace Data Cloud and retrieve the same task.',
       'zh-CN': '通过 Ace Data Cloud MiniMax H3 视频生成并查询同一任务。'
     },
-    versionDescription: { en: 'Use product artwork for the plugin icon', 'zh-CN': '使用产品专属图标' },
+    versionDescription: { en: 'Use original MiniMax H3 artwork and plain service links', 'zh-CN': '使用原创 MiniMax H3 图标和直接服务链接' },
     author: 'Ace Data Cloud',
     repoUrl: 'https://github.com/AceDataCloud/MiniMaxFastGPT',
     tutorialUrl: 'https://github.com/AceDataCloud/MiniMaxFastGPT#quick-start',
