@@ -1,3 +1,5 @@
+import { referenceContent, type ReferenceInput } from './references.ts';
+
 export type TaskResult = {
   taskId: string;
   traceId: string;
@@ -7,7 +9,7 @@ export type TaskResult = {
   costCredits: number | null;
 };
 
-export type GenerateInput = {
+export type GenerateInput = ReferenceInput & {
   prompt: string;
   model: string;
   resolution: string;
@@ -104,13 +106,16 @@ async function post(path: string, apiKey: string, payload: Record<string, unknow
 
 export async function submitGeneration(input: GenerateInput, apiKey: string): Promise<TaskResult> {
   const payload: Record<string, unknown> = {
-    content: [{ type: 'text', text: input.prompt }],
+    content: referenceContent(input),
     model: input.model,
     resolution: input.resolution,
     duration: input.duration,
     ratio: input.ratio,
     async: true,
   };
+  if (new TextEncoder().encode(JSON.stringify(payload)).byteLength > 64 * 1024 * 1024) {
+    throw new Error('The generation request must not exceed 64 MB.');
+  }
   const body = await post(GENERATE_PATH, apiKey, payload);
   const result = normalizeTask(body);
   if (result.status === 'pending' && !result.taskId) throw new Error('Generation was accepted without a task ID. Check request history before retrying.');

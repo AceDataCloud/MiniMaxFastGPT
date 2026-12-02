@@ -2,14 +2,16 @@
 
 # Ace Data Cloud MiniMax H3 视频 for FastGPT
 
-[English guide](README.md) · [当前价格](https://platform.acedata.cloud/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen&utm_content=minimaxfastgpt_readme_pricing)
+这是 Ace Data Cloud 维护的社区集成。
 
-本插件把生成操作与单项／批量任务查询分开。生成只提交一次；之后只查询原 taskId。返回 pending 或工作流显示成功，都不代表媒体文件已完成。
+[English guide](README.md) · [当前价格](https://platform.acedata.cloud/models?utm_source=github)
+
+本插件支持文本、首尾帧及图像／视频／音频参考生成，并可单项或批量查询任务。生成只提交一次；之后只查询原 taskId。返回 pending 或工作流显示成功，都不代表媒体文件已完成。
 
 ## 从零开始
 
-1. 使用 FastGPT 4.15 或更新版本。上架后在插件市场搜索 **Ace Data Cloud MiniMax H3**，核对作者是 **Ace Data Cloud**。上架前，企业版或自部署管理员可构建并上传本仓库的 .pkg；FastGPT 云服务目前不支持用户直接上传自定义插件。
-2. 登录 [Ace Data Cloud 应用管理](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen&utm_content=minimaxfastgpt_readme_api_key)，打开 **General Application**，确认 MiniMax H3 权限、余额和当期价格。点击下图 **1** 复制密钥，或选择 **2 Manage Keys → Create** 新建 FastGPT 专用密钥。若开启 Allowed APIs，同时允许 /minimax/videos and /minimax/tasks。在 FastGPT 插件配置的 **Ace Data Cloud API key** 只填令牌本身，不加 Bearer 或引号。
+1. 使用 FastGPT 4.15 或更新版本，在插件市场搜索 **Ace Data Cloud MiniMax H3**，核对作者是 **Ace Data Cloud**。0.2.5 已修复文本默认值；首尾帧和参考素材需要 0.2.6 或更新版本，请核对市场实际提供的版本。如果市场仍提供旧版，企业版或自部署管理员可构建并上传本仓库的 .pkg；FastGPT 云服务目前不支持用户直接上传自定义插件。
+2. 登录 [Ace Data Cloud 应用管理](https://platform.acedata.cloud/console/applications?utm_source=github)，打开 **General Application**，确认 MiniMax H3 权限、余额和当期价格。点击下图 **1** 复制密钥，或选择 **2 Manage Keys → Create** 新建 FastGPT 专用密钥。若开启 Allowed APIs，同时允许 /minimax/videos and /minimax/tasks。在 FastGPT 插件配置的 **Ace Data Cloud API key** 只填令牌本身，不加 Bearer 或引号。
 
 ![Ace Data Cloud 的真实应用密钥界面，密钥已遮挡](../assets/get-api-key-en.png)
 
@@ -23,6 +25,8 @@
 | Ratio | 16:9 |
 
 **Prompt**：A teal cube slowly rotates on a cream tabletop, studio lighting, no text.
+
+首尾帧模式可填写 **First frame image**、**Last frame image** 或两者，尾帧也可单独使用；按图片画幅生成时选择 `adaptive`。多模态参考模式则填写参考图、视频或音频，分别最多 9 张、3 段、3 段，合计最多 12 个文件；不能与首尾帧混用。素材可使用公网 HTTPS URL、已有 `mm_file://` 引用或相应类型的 Base64 data URI。整个请求不得超过 64 MB；使用前核对[素材格式、大小和时长限制](https://platform.acedata.cloud/documents/minimax-videos-integration?utm_source=github)。纯文本生成必须选择非 `adaptive` 比例。仅使用有权处理的素材。
 
 4. 查询工具的 **Task ID** 选择 **Variable Reference → Generate video → Task ID**。在 **Assigned Reply** 中用变量选择器插入查询工具的 status、success、taskId、mediaUrls 和 costCredits。选择 **Save Only**，再用 **Run Preview** 执行一次。若结果为 pending，保存 taskId；之后新建 **Process starts → Retrieve task → Basic / Assigned Reply** 工作流，只填同一个 Task ID 查询。重跑生成工作流会再次提交并计费。
 5. status=succeeded 且 success=true 后打开 mediaUrls。用 taskId 在 Ace Data Cloud 请求记录核对调用与 Credits；实际套餐换算与价格以当期为准。
