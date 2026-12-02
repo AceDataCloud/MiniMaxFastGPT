@@ -2,13 +2,13 @@
 
 Ace Data Cloud maintains this community integration.
 
-Generate video from a text prompt and retrieve the result in a FastGPT workflow. Image, video and audio reference inputs are not yet supported by this plugin. [简体中文](README_zh_CN.md) · [Current pricing](https://platform.acedata.cloud/models)
+Generate video from a text prompt, optional frames or reference media, and retrieve the result in a FastGPT workflow. [简体中文](README_zh_CN.md) · [Current pricing](https://platform.acedata.cloud/models)
 
 ## Quick start
 
 ### 1. Install
 
-Use FastGPT 4.15 or later. Search FastGPT Marketplace for **Ace Data Cloud MiniMax H3** and verify the author is **Ace Data Cloud**. Use version 0.2.5 or later so the documented defaults are applied. If the Marketplace still supplies an older version, a business or self-hosted administrator can build and upload this repository's .pkg. FastGPT Cloud does not currently allow direct custom plugin uploads.
+Use FastGPT 4.15 or later. Search FastGPT Marketplace for **Ace Data Cloud MiniMax H3** and verify the author is **Ace Data Cloud**. Version 0.2.5 applies the documented text defaults; frame and reference inputs require 0.2.6 or later. Check the version actually offered by Marketplace. If it still supplies an older version, a business or self-hosted administrator can build and upload this repository's .pkg. FastGPT Cloud does not currently allow direct custom plugin uploads.
 
 ### 2. Get an API key
 
@@ -28,6 +28,8 @@ In **Studio → Create Agent → Workflow**, start with **Process starts**. From
 | Ratio | 16:9 |
 
 **Prompt**: A teal cube slowly rotates on a cream tabletop, studio lighting, no text.
+
+For frame-guided generation, optionally supply **First frame image**, **Last frame image**, or both; a last frame can be used alone. Select `adaptive` for the image's aspect ratio. For multimodal reference generation, instead supply up to 9 reference images, 3 videos and 3 audios, with at most 12 reference files in total. Frame inputs and reference inputs cannot be mixed. Each media value may be a public HTTPS URL, an existing `mm_file://` reference, or a matching Base64 data URI. The complete request must be at most 64 MB; check the [media format, size and duration limits](https://platform.acedata.cloud/documents/minimax-videos-integration) before use. Text-only generation requires a non-adaptive ratio. Use only material you are authorized to process.
 
 For **Retrieve task → Task ID**, choose **Variable Reference → Generate video → Task ID**. In **Assigned Reply**, insert the Retrieve task outputs (status, success, taskId, mediaUrls, and costCredits) with the variable picker. Choose **Save Only**, then **Run Preview** once. If status is pending, save taskId. To check later, create a separate **Process starts → Retrieve task → Basic / Assigned Reply** workflow and enter that same ID. Running the generation workflow again submits and bills another generation.
 

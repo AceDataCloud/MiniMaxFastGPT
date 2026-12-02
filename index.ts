@@ -9,6 +9,7 @@ import z from 'zod';
 
 import { submitGeneration, retrieveTask, retrieveTasks } from './src/client.ts';
 import type { TaskResult } from './src/client.ts';
+import { referenceInputs } from './src/references.ts';
 
 const secretSchema = z.object({
   apiKey: z.string().min(1).meta({
@@ -28,6 +29,7 @@ const outputSchema = z.object({
 });
 
 const generateInput = z.object({
+  ...referenceInputs,
   prompt: z.string().trim().min(1).max(7000).meta({ title: 'Prompt', isToolParam: true } satisfies InputSchemaMetaType),
   model: z.string().trim().min(1).max(256).default('MiniMax-H3').meta({ title: 'Model' } satisfies InputSchemaMetaType),
   resolution: z.string().trim().min(1).max(256).default('768P').meta({ title: 'Resolution' } satisfies InputSchemaMetaType),
@@ -90,13 +92,13 @@ const batchHandler = createToolHandler({
 export default defineToolSet({
   manifest: {
     pluginId: 'acedataMiniMax',
-    version: '0.2.5',
+    version: '0.2.6',
     name: { en: 'Ace Data Cloud MiniMax H3', 'zh-CN': 'Ace Data Cloud MiniMax H3 视频' },
     description: {
       en: 'Generate video with MiniMax H3 through Ace Data Cloud and retrieve the same task.',
       'zh-CN': '通过 Ace Data Cloud MiniMax H3 视频生成并查询同一任务。'
     },
-    versionDescription: { en: 'Honor video defaults in the FastGPT host', 'zh-CN': '兼容 FastGPT 宿主的视频默认值' },
+    versionDescription: { en: 'Add frame and multimodal reference inputs', 'zh-CN': '增加首尾帧和多模态参考输入' },
     author: 'Ace Data Cloud',
     repoUrl: 'https://github.com/AceDataCloud/MiniMaxFastGPT',
     tutorialUrl: 'https://github.com/AceDataCloud/MiniMaxFastGPT#quick-start',
