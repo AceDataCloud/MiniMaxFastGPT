@@ -2,13 +2,13 @@
 
 Ace Data Cloud maintains this community integration.
 
-Generate video and retrieve the result in a FastGPT workflow. [简体中文](README_zh_CN.md) · [Current pricing](https://platform.acedata.cloud/models)
+Generate video from a text prompt and retrieve the result in a FastGPT workflow. Image, video and audio reference inputs are not yet supported by this plugin. [简体中文](README_zh_CN.md) · [Current pricing](https://platform.acedata.cloud/models)
 
 ## Quick start
 
 ### 1. Install
 
-Use FastGPT 4.15 or later. Once published, search FastGPT Marketplace for **Ace Data Cloud MiniMax H3** and verify the author is **Ace Data Cloud**. Before listing, a business or self-hosted administrator can build and upload this repository's .pkg. FastGPT Cloud does not currently allow direct custom plugin uploads.
+Use FastGPT 4.15 or later. Search FastGPT Marketplace for **Ace Data Cloud MiniMax H3** and verify the author is **Ace Data Cloud**. Use version 0.2.5 or later so the documented defaults are applied. If the Marketplace still supplies an older version, a business or self-hosted administrator can build and upload this repository's .pkg. FastGPT Cloud does not currently allow direct custom plugin uploads.
 
 ### 2. Get an API key
 
